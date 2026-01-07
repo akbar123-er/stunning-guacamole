@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Transaksi Pengadaan Barang - RQ & PO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .logo {
+            font-size: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .form-tabs {
+            display: flex;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 18px 20px;
+            text-align: center;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            background-color: #e8f0fe;
+            color: #1a73e8;
+            border-bottom: 3px solid #1a73e8;
+        }
+        
+        .tab i {
+            margin-right: 8px;
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .form-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-title {
+            font-size: 22px;
+            color: #1a73e8;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-title i {
+            margin-right: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: #1a73e8;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+        
+        .col {
+            flex: 1;
+            padding: 0 10px;
+            min-width: 250px;
+        }
+        
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .items-table th {
+            background-color: #f1f5fd;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        .items-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .items-table input {
+            width: 100%;
+            padding: 8px 10px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-primary {
+            background-color: #1a73e8;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0d62d9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(26, 115, 232, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: #5f6368;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #4a4d52;
+        }
+        
+        .btn-add {
+            background-color: #34a853;
+            color: white;
+            margin-top: 10px;
+        }
+        
+        .btn-add:hover {
+            background-color: #2e8b47;
+        }
+        
+        .btn-remove {
+            background-color: #ea4335;
+            color: white;
+            padding: 6px 12px;
+            font-size: 14px;
+        }
+        
+        .btn-remove:hover {
+            background-color: #d33426;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .form-navigation {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .info-box {
+            background-color: #e8f0fe;
+            border-left: 4px solid #1a73e8;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 0 6px 6px 0;
+        }
+        
+        .info-box h3 {
+            color: #1a73e8;
+            margin-bottom: 8px;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .status-draft {
+            background-color: #fef3cd;
+            color: #856404;
+        }
+        
+        .status-pending {
+            background-color: #cce5ff;
+            color: #004085;
+        }
+        
+        .status-approved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .data-preview {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            border: 1px solid #eee;
+        }
+        
+        .preview-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+        
+        .preview-title i {
+            margin-right: 10px;
+            color: #1a73e8;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-top: 15px;
+            }
+            
+            .col {
+                flex: 100%;
+                margin-bottom: 15px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div>
+                    <h1><i class="fas fa-boxes"></i> Sistem Transaksi Pengadaan Barang</h1>
+                    <p class="subtitle">Request Quotation (RQ) & Purchase Order (PO)</p>
+                </div>
+                <div class="logo">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+            </div>
+        </header>
+        
+        <div class="form-tabs">
+            <div class="tab active" data-tab="rq-form">
+                <i class="fas fa-file-alt"></i> Request Quotation (RQ)
+            </div>
+            <div class="tab" data-tab="po-form">
+                <i class="fas fa-file-contract"></i> Purchase Order (PO)
+            </div>
+        </div>
+        
+        <!-- Request Quotation Form -->
+        <div id="rq-form" class="form-container active">
+            <h2 class="form-title"><i class="fas fa-file-alt"></i> Form Request Quotation</h2>
+            
+            <div class="info-box">
+                <h3><i class="fas fa-info-circle"></i> Informasi</h3>
+                <p>Form ini digunakan untuk meminta penawaran harga dari supplier. Pastikan mengisi data dengan lengkap dan benar.</p>
+            </div>
+            
+            <form id="requestQuotationForm">
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="rq-number">Nomor RQ <span class="status-badge status-draft">DRAFT</span></label>
+                            <input type="text" id="rq-number" value="RQ/2023/08/001" readonly>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="rq-date">Tanggal RQ</label>
+                            <input type="date" id="rq-date" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="requestor">Requestor / Peminta</label>
+                            <input type="text" id="requestor" placeholder="Nama peminta barang" required>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="department">Departemen</label>
+                            <select id="department" required>
+                                <option value="">Pilih Departemen</option>
+                                <option value="procurement">Procurement/Pengadaan</option>
+                                <option value="production">Produksi</option>
+                                <option value="warehouse">Gudang</option>
+                                <option value="hrd">HRD</option>
+                                <option value="it">IT</option>
+                                <option value="finance">Keuangan</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="required-date">Tanggal Dibutuhkan</label>
+                            <input type="date" id="required-date" required>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="priority">Prioritas</label>
+                            <select id="priority" required>
+                                <option value="normal">Normal</option>
+                                <option value="urgent">Mendesak</option>
+                                <option value="very-urgent">Sangat Mendesak</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rq-notes">Catatan / Keterangan Tambahan</label>
+                    <textarea id="rq-notes" rows="3" placeholder="Tambahkan catatan jika diperlukan"></textarea>
+                </div>
+                
+                <h3 style="margin-top: 30px; margin-bottom: 15px; color: #444;">Daftar Barang yang Diminta</h3>
+                
+                <table class="items-table">
+                    <thead>
+                        <tr>
+                            <th width="5%">No</th>
+                            <th width="25%">Nama Barang</th>
+                            <th width="15%">Spesifikasi</th>
+                            <th width="10%">Jumlah</th>
+                            <th width="15%">Satuan</th>
+                            <th width="20%">Keterangan</th>
+                            <th width="10%">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rq-items">
+                        <tr>
+                            <td>1</td>
+                            <td><input type="text" placeholder="Nama barang" value="Kertas A4 80gr" required></td>
+                            <td><input type="text" placeholder="Spesifikasi" value="Putih, 500 lembar/rim"></td>
+                            <td><input type="number" placeholder="Jumlah" value="10" min="1" required></td>
+                            <td>
+                                <select>
+                                    <option value="pcs">Pcs</option>
+                                    <option value="rim" selected>Rim</option>
+                                    <option value="box">Box</option>
+                                    <option value="unit">Unit</option>
+                                    <option value="paket">Paket</option>
+                                </select>
+                            </td>
+                            <td><input type="text" placeholder="Keterangan" value="Untuk keperluan kantor"></td>
+                            <td><button type="button" class="btn btn-remove"><i class="fas fa-trash"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><input type="text" placeholder="Nama barang" value="Tinta Printer" required></td>
+                            <td><input type="text" placeholder="Spesifikasi" value="Canon PG-47, warna hitam"></td>
+                            <td><input type="number" placeholder="Jumlah" value="5" min="1" required></td>
+                            <td>
+                                <select>
+                                    <option value="pcs" selected>Pcs</option>
+                                    <option value="rim">Rim</option>
+                                    <option value="box">Box</option>
+                                    <option value="unit">Unit</option>
+                                    <option value="paket">Paket</option>
+                                </select>
+                            </td>
+                            <td><input type="text" placeholder="Keterangan" value="Untuk printer Canon di departemen IT"></td>
+                            <td><button type="button" class="btn btn-remove"><i class="fas fa-trash"></i></button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <button type="button" id="add-rq-item" class="btn btn-add">
+                    <i class="fas fa-plus"></i> Tambah Barang
+                </button>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="reset-rq">
+                        <i class="fas fa-redo"></i> Reset Form
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Kirim Request Quotation
+                    </button>
+                </div>
+            </form>
+            
+            <div class="data-preview" id="rq-preview" style="display: none;">
+                <h3 class="preview-title"><i class="fas fa-eye"></i> Preview Data RQ</h3>
+                <div id="rq-preview-content"></div>
+            </div>
+        </div>
+        
+        <!-- Purchase Order Form -->
+        <div id="po-form" class="form-container">
+            <h2 class="form-title"><i class="fas fa-file-contract"></i> Form Purchase Order</h2>
+            
+            <div class="info-box">
+                <h3><i class="fas fa-info-circle"></i> Informasi</h3>
+                <p>Form ini digunakan untuk membuat pesanan pembelian ke supplier setelah penawaran harga disetujui.</p>
+            </div>
+            
+            <form id="purchaseOrderForm">
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="po-number">Nomor PO</label>
+                            <input type="text" id="po-number" value="PO/2023/08/001" readonly>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="po-date">Tanggal PO</label>
+                            <input type="date" id="po-date" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="supplier">Supplier</label>
+                            <input type="text" id="supplier" placeholder="Nama supplier" required>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="supplier-contact">Kontak Supplier</label>
+                            <input type="text" id="supplier-contact" placeholder="Nomor telepon/email supplier" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="supplier-address">Alamat Supplier</label>
+                    <textarea id="supplier-address" rows="2" placeholder="Alamat lengkap supplier" required></textarea>
+                </div>
+                
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="payment-terms">Syarat Pembayaran</label>
+                            <select id="payment-terms" required>
+                                <option value="">Pilih Syarat Pembayaran</option>
+                                <option value="cash">Cash</option>
+                                <option value="net7">Net 7 Hari</option>
+                                <option value="net14">Net 14 Hari</option>
+                                <option value="net30">Net 30 Hari</option>
+                                <option value="50-50">50% di muka, 50% setelah barang diterima</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="delivery-date">Tanggal Pengiriman</label>
+                            <input type="date" id="delivery-date" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="rq-reference">Referensi RQ</label>
+                            <input type="text" id="rq-reference" placeholder="Nomor RQ yang direferensikan">
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="delivery-address">Alamat Pengiriman</label>
+                            <input type="text" id="delivery-address" value="Gudang Utama Perusahaan" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 30px; margin-bottom: 15px; color: #444;">Daftar Barang yang Dipesan</h3>
+                
+                <table class="items-table">
+                    <thead>
+                        <tr>
+                            <th width="5%">No</th>
+                            <th width="25%">Nama Barang</th>
+                            <th width="15%">Spesifikasi</th>
+                            <th width="10%">Jumlah</th>
+                            <th width="10%">Satuan</th>
+                            <th width="15%">Harga Satuan (Rp)</th>
+                            <th width="15%">Total (Rp)</th>
+                            <th width="5%">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="po-items">
+                        <tr>
+                            <td>1</td>
+                            <td><input type="text" placeholder="Nama barang" value="Kertas A4 80gr" required></td>
+                            <td><input type="text" placeholder="Spesifikasi" value="Putih, 500 lembar/rim"></td>
+                            <td><input type="number" placeholder="Jumlah" value="10" min="1" class="po-qty" required></td>
+                            <td>
+                                <select>
+                                    <option value="pcs">Pcs</option>
+                                    <option value="rim" selected>Rim</option>
+                                    <option value="box">Box</option>
+                                    <option value="unit">Unit</option>
+                                    <option value="paket">Paket</option>
+                                </select>
+                            </td>
+                            <td><input type="number" placeholder="Harga" value="55000" min="0" class="po-price" required></td>
+                            <td><span class="po-total">550.000</span></td>
+                            <td><button type="button" class="btn btn-remove"><i class="fas fa-trash"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><input type="text" placeholder="Nama barang" value="Tinta Printer" required></td>
+                            <td><input type="text" placeholder="Spesifikasi" value="Canon PG-47, warna hitam"></td>
+                            <td><input type="number" placeholder="Jumlah" value="5" min="1" class="po-qty" required></td>
+                            <td>
+                                <select>
+                                    <option value="pcs" selected>Pcs</option>
+                                    <option value="rim">Rim</option>
+                                    <option value="box">Box</option>
+                                    <option value="unit">Unit</option>
+                                    <option value="paket">Paket</option>
+                                </select>
+                            </td>
+                            <td><input type="number" placeholder="Harga" value="185000" min="0" class="po-price" required></td>
+                            <td><span class="po-total">925.000</span></td>
+                            <td><button type="button" class="btn btn-remove"><i class="fas fa-trash"></i></button></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="6" style="text-align: right; font-weight: 600;">Total Pembelian</td>
+                            <td id="po-grand-total" style="font-weight: 700; font-size: 18px;">1.475.000</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+                
+                <button type="button" id="add-po-item" class="btn btn-add">
+                    <i class="fas fa-plus"></i> Tambah Barang
+                </button>
+                
+                <div class="form-group" style="margin-top: 20px;">
+                    <label for="po-notes">Catatan / Keterangan Tambahan</label>
+                    <textarea id="po-notes" rows="3" placeholder="Tambahkan catatan untuk supplier jika diperlukan"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="reset-po">
+                        <i class="fas fa-redo"></i> Reset Form
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-check-circle"></i> Buat Purchase Order
+                    </button>
+                </div>
+            </form>
+            
+            <div class="data-preview" id="po-preview" style="display: none;">
+                <h3 class="preview-title"><i class="fas fa-eye"></i> Preview Data PO</h3>
+                <div id="po-preview-content"></div>
+            </div>
+        </div>
+        
+        <div class="form-navigation">
+            <button type="button" class="btn btn-secondary" id="prev-form" style="display: none;">
+                <i class="fas fa-arrow-left"></i> Ke Form RQ
+            </button>
+            <button type="button" class="btn btn-secondary" id="next-form">
+                <i class="fas fa-arrow-right"></i> Ke Form PO
+            </button>
+        </div>
+        
+        <footer>
+            <p>Sistem Transaksi Pengadaan Barang &copy; 2023 - Digunakan untuk proses Request Quotation dan Purchase Order</p>
+        </footer>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default dates
+            const today = new Date().toISOString().split('T')[0];
+            const nextWeek = new Date();
+            nextWeek.setDate(nextWeek.getDate() + 7);
+            const nextWeekFormatted = nextWeek.toISOString().split('T')[0];
+            
+            document.getElementById('rq-date').value = today;
+            document.getElementById('required-date').value = nextWeekFormatted;
+            document.getElementById('po-date').value = today;
+            document.getElementById('delivery-date').value = nextWeekFormatted;
+            
+            // Tab navigation
+            const tabs = document.querySelectorAll('.tab');
+            const formContainers = document.querySelectorAll('.form-container');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetTab = tab.getAttribute('data-tab');
+                    
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    // Show target form
+                    formContainers.forEach(container => {
+                        container.classList.remove('active');
+                        if (container.id === targetTab) {
+                            container.classList.add('active');
+                        }
+                    });
+                    
+                    // Update navigation buttons
+                    updateNavigationButtons();
+                });
+            });
+            
+            // Navigation between forms
+            const prevBtn = document.getElementById('prev-form');
+            const nextBtn = document.getElementById('next-form');
+            
+            function updateNavigationButtons() {
+                const rqForm = document.getElementById('rq-form');
+                const poForm = document.getElementById('po-form');
+                
+                if (rqForm.classList.contains('active')) {
+                    prevBtn.style.display = 'none';
+                    nextBtn.style.display = 'inline-flex';
+                    nextBtn.innerHTML = '<i class="fas fa-arrow-right"></i> Ke Form PO';
+                } else {
+                    prevBtn.style.display = 'inline-flex';
+                    nextBtn.style.display = 'inline-flex';
+                    nextBtn.innerHTML = '<i class="fas fa-arrow-left"></i> Ke Form RQ';
+                }
+            }
+            
+            prevBtn.addEventListener('click', () => {
+                document.querySelector('.tab[data-tab="rq-form"]').click();
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                const rqForm = document.getElementById('rq-form');
+                const poForm = document.getElementById('po-form');
+                
+                if (rqForm.classList.contains('active')) {
+                    document.querySelector('.tab[data-tab="po-form"]').click();
+                } else {
+                    document.querySelector('.tab[data-tab="rq-form"]').click();
+                }
+            });
+            
+            // Add item to RQ table
+            const addRqItemBtn = document.getElementById('add-rq-item');
+            const rqItemsTable = document.getElementById('rq-items');
+            
+            addRqItemBtn.addEventListener('click', () => {
+                const rowCount = rqItemsTable.children.length + 1;
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${rowCount}</td>
+                    <td><input type="text" placeholder="Nama barang" required></td>
+                    <td><input type="text" placeholder="Spesifikasi"></td>
+                    <td><input type="number" placeholder="Jumlah" min="1" required></td>
+                    <td>
+                        <select>
+                            <option value="pcs">Pcs</option>
+                            <option value="rim">Rim</option>
+                            <option value="box">Box</option>
+                            <option value="unit">Unit</option>
+                            <option value="paket">Paket</option>
+                        </select>
+                    </td>
+                    <td><input type="text" placeholder="Keterangan"></td>
+                    <td><button type="button" class="btn btn-remove"><i class="fas fa-trash"></i></button></td>
+                `;
+                rqItemsTable.appendChild(newRow);
+                
+                // Add event to remove button
+                newRow.querySelector('.btn-remove').addEventListener('click', () => {
+                    newRow.remove();
+                    updateRowNumbers(rqItemsTable);
+                });
+            });
+            
+            // Add item to PO table
+            const addPoItemBtn = document.getElementById('add-po-item');
+            const poItemsTable = document.getElementById('po-items');
+            
+            addPoItemBtn.addEventListener('click', () => {
+                const rowCount = poItemsTable.children.length + 1;
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${rowCount}</td>
+                    <td><input type="text" placeholder="Nama barang" required></td>
+                    <td><input type="text" placeholder="Spesifikasi"></td>
+                    <td><input type="number" placeholder="Jumlah" min="1" class="po-qty" required></td>
+                    <td>
+                        <select>
+                            <option value="pcs">Pcs</option>
+                            <option value="rim">Rim</option>
+                            <option value="box">Box</option>
+                            <option value="unit">Unit</option>
+                            <option value="paket">Paket</option>
+                        </select>
+                    </td>
+                    <td><input type="number" placeholder="Harga" min="0" class="po-price" required></td>
+                    <td><span class="po-total">0</span></td>
+                    <td><button type="button" class="btn btn-remove"><i class="fas fa-trash"></i></button></td>
+                `;
+                poItemsTable.appendChild(newRow);
+                
+                // Add events to remove button and calculate totals
+                newRow.querySelector('.btn-remove').addEventListener('click', () => {
+                    newRow.remove();
+                    updateRowNumbers(poItemsTable);
+                    calculatePOTotal();
+                });
+                
+                // Add events to quantity and price inputs
+                newRow.querySelector('.po-qty').addEventListener('input', calculatePOTotal);
+                newRow.querySelector('.po-price').addEventListener('input', calculatePOTotal);
+            });
+            
+            // Remove item buttons event delegation
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('.btn-remove')) {
+                    const row = e.target.closest('tr');
+                    const tableBody = row.parentNode;
+                    row.remove();
+                    
+                    if (tableBody.id === 'rq-items') {
+                        updateRowNumbers(rqItemsTable);
+                    } else if (tableBody.id === 'po-items') {
+                        updateRowNumbers(poItemsTable);
+                        calculatePOTotal();
+                    }
+                }
+            });
+            
+            // Update row numbers in a table
+            function updateRowNumbers(tableBody) {
+                const rows = tableBody.children;
+                for (let i = 0; i < rows.length; i++) {
+                    rows[i].cells[0].textContent = i + 1;
+                }
+            }
+            
+            // Calculate PO total
+            function calculatePOTotal() {
+                const rows = poItemsTable.children;
+                let grandTotal = 0;
+                
+                for (let row of rows) {
+                    const qty = parseFloat(row.querySelector('.po-qty').value) || 0;
+                    const price = parseFloat(row.querySelector('.po-price').value) || 0;
+                    const total = qty * price;
+                    
+                    row.querySelector('.po-total').textContent = total.toLocaleString('id-ID');
+                    grandTotal += total;
+                }
+                
+                document.getElementById('po-grand-total').textContent = grandTotal.toLocaleString('id-ID');
+            }
+            
+            // Initialize PO total calculation
+            const poQtyInputs = document.querySelectorAll('.po-qty');
+            const poPriceInputs = document.querySelectorAll('.po-price');
+            
+            poQtyInputs.forEach(input => input.addEventListener('input', calculatePOTotal));
+            poPriceInputs.forEach(input => input.addEventListener('input', calculatePOTotal));
+            
+            // Form submission - RQ
+            const rqForm = document.getElementById('requestQuotationForm');
+            rqForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Collect form data
+                const formData = {
+                    rqNumber: document.getElementById('rq-number').value,
+                    rqDate: document.getElementById('rq-date').value,
+                    requestor: document.getElementById('requestor').value,
+                    department: document.getElementById('department').value,
+                    requiredDate: document.getElementById('required-date').value,
+                    priority: document.getElementById('priority').value,
+                    notes: document.getElementById('rq-notes').value,
+                    items: []
+                };
+                
+                // Collect items
+                const rqItems = document.querySelectorAll('#rq-items tr');
+                rqItems.forEach((row, index) => {
+                    const inputs = row.querySelectorAll('input, select');
+                    formData.items.push({
+                        name: inputs[0].value,
+                        specification: inputs[1].value,
+                        quantity: inputs[2].value,
+                        unit: inputs[3].value,
+                        notes: inputs[4].value
+                    });
+                });
+                
+                // Show preview
+                const previewContent = document.getElementById('rq-preview-content');
+                previewContent.innerHTML = `
+                    <p><strong>Nomor RQ:</strong> ${formData.rqNumber}</p>
+                    <p><strong>Tanggal RQ:</strong> ${new Date(formData.rqDate).toLocaleDateString('id-ID')}</p>
+                    <p><strong>Requestor:</strong> ${formData.requestor}</p>
+                    <p><strong>Departemen:</strong> ${formData.department}</p>
+                    <p><strong>Tanggal Dibutuhkan:</strong> ${new Date(formData.requiredDate).toLocaleDateString('id-ID')}</p>
+                    <p><strong>Prioritas:</strong> ${formData.priority}</p>
+                    <p><strong>Catatan:</strong> ${formData.notes || '-'}</p>
+                    <h4 style="margin-top: 15px; margin-bottom: 10px;">Daftar Barang (${formData.items.length} item)</h4>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background-color: #f1f5fd;">
+                                <th style="padding: 8px; text-align: left;">Nama Barang</th>
+                                <th style="padding: 8px; text-align: left;">Spesifikasi</th>
+                                <th style="padding: 8px; text-align: left;">Jumlah</th>
+                                <th style="padding: 8px; text-align: left;">Satuan</th>
+                                <th style="padding: 8px; text-align: left;">Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${formData.items.map(item => `
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #eee;">${item.name}</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #eee;">${item.specification}</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #eee;">${item.quantity}</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #eee;">${item.unit}</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #eee;">${item.notes}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+                
+                document.getElementById('rq-preview').style.display = 'block';
+                
+                // Show success message
+                alert('Request Quotation berhasil dikirim! Data telah disimpan.');
+                
+                // Change status badge
+                const statusBadge = document.querySelector('#rq-form .status-badge');
+                statusBadge.textContent = 'PENDING';
+                statusBadge.className = 'status-badge status-pending';
+                
+                // Auto-generate PO reference
+                document.getElementById('rq-reference').value = formData.rqNumber;
+            });
+            
+            // Form submission - PO
+            const poForm = document.getElementById('purchaseOrderForm');
+            poForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Collect form data
+                const formData = {
+                    poNumber: document.getElementById('po-number').value,
+                    poDate: document.getElementById('po-date').value,
+                    supplier: document.getElementById('supplier').value,
+                    supplierContact: document.getElementById('supplier-contact').value,
+                    supplierAddress: document.getElementById('supplier-address').value,
+                    paymentTerms: document.getElementById('payment-terms').value,
+                    deliveryDate: document.getElementById('delivery-date').value,
+                    rqReference: document.getElementById('rq-reference').value,
+                    deliveryAddress: document.getElementById('delivery-address').value,
+                    notes: document.getElementById('po-notes').value,
+                    items: [],
+                    total: document.getElementById('po-grand-total').textContent
+                };
+                
+                // Collect items
+                const poItems = document.querySelectorAll('#po-items tr');
+                poItems.forEach((row, index) => {
+                    const inputs = row.querySelectorAll('input, select');
+                    const totalCell = row.querySelector('.po-total').textContent;
+                    
+                    formData.items.push({
+                        name: inputs[0].value,
+                        specification: inputs[1].value,
+                        quantity: inputs[2].value,
+                        unit: inputs[3].value,
+                        price: inputs[4].value,
+                        total: totalCell
+                    });
+                });
+                
+                // Show preview
+                const previewContent = document.getElementById('po-preview-content');
+                previewContent.innerHTML = `
+                    <p><strong>Nomor PO:</strong> ${formData.poNumber}</p>
+                    <p><strong>Tanggal PO:</strong> ${new Date(formData.poDate).toLocaleDateString('id-ID')}</p>
+                    <p><strong>Supplier:</strong> ${formData.supplier}</p>
+                    <p><strong>Kontak Supplier:</strong> ${formData.supplierContact}</p>
+                    <p><strong>Alamat Supplier:</strong> ${formData.supplierAddress}</p>
+                    <p><strong>Syarat Pembayaran:</strong> ${formData.paymentTerms}</p>
+                    <p><strong>Tanggal Pengiriman:</strong> ${new Date(formData.deliveryDate).toLocaleDateString('id-ID')}</p>
+                    <p><strong>Referensi RQ:</strong> ${formData.rqReference || '-'}</p>
+                    <p><strong>Alamat Pengiriman:</strong> ${formData.deliveryAddress}</p>
+                    <p><strong>Catatan:</strong> ${formData.notes || '-'}</p>
+                    <h4 style="margin-top: 15px; margin-bottom: 10px;">Daftar Barang (${formData.items.length} item)</h4>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background-color: #f1f5fd;">
+                                <th style="padding: 8px; text-align: left;">Nama Barang</th>
+                                <th style="padding: 8px; text-align: left;">Jumlah</th>
+                                <th style="padding: 8px; text-align: left;">Satuan</th>
+                                <th style="padding: 8px; text-align: left;">Harga Satuan (Rp)</th>
+                                <th style="padding: 8px; text-align: left;">Total (Rp)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${formData.items.map(item => `
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #eee;">
+                                        <div><strong>${item.name}</strong></div>
+                                        <div style="font-size: 0.9em; color: #666;">${item.specification}</div>
+                                    </td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #eee;">${item.quantity}</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #eee;">${item.unit}</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #eee;">${parseInt(item.price).toLocaleString('id-ID')}</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #eee;">${item.total}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="4" style="padding: 8px; text-align: right; font-weight: 700;">Total Pembelian</td>
+                                <td style="padding: 8px; font-weight: 700;">Rp ${formData.total}</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                `;
+                
+                document.getElementById('po-preview').style.display = 'block';
+                
+                // Show success message
+                alert('Purchase Order berhasil dibuat! Data telah disimpan.');
+            });
+            
+            // Reset forms
+            document.getElementById('reset-rq').addEventListener('click', function() {
+                if (confirm('Apakah Anda yakin ingin mereset form Request Quotation? Semua data akan dihapus.')) {
+                    rqForm.reset();
+                    document.getElementById('rq-date').value = today;
+                    document.getElementById('required-date').value = nextWeekFormatted;
+                    
+                    // Remove all but first item row
+                    const rqItems = document.querySelectorAll('#rq-items tr');
+                    for (let i = 1; i < rqItems.length; i++) {
+                        rqItems[i].remove();
+                    }
+                    
+                    // Reset first row
+                    const firstRow = rqItems[0];
+                    firstRow.querySelectorAll('input')[0].value = '';
+                    firstRow.querySelectorAll('input')[1].value = '';
+                    firstRow.querySelectorAll('input')[2].value = '';
+                    firstRow.querySelectorAll('input')[3].value = '';
+                    firstRow.querySelector('select').selectedIndex = 0;
+                    
+                    // Hide preview
+                    document.getElementById('rq-preview').style.display = 'none';
+                    
+                    // Reset status badge
+                    const statusBadge = document.querySelector('#rq-form .status-badge');
+                    statusBadge.textContent = 'DRAFT';
+                    statusBadge.className = 'status-badge status-draft';
+                }
+            });
+            
+            document.getElementById('reset-po').addEventListener('click', function() {
+                if (confirm('Apakah Anda yakin ingin mereset form Purchase Order? Semua data akan dihapus.')) {
+                    poForm.reset();
+                    document.getElementById('po-date').value = today;
+                    document.getElementById('delivery-date').value = nextWeekFormatted;
+                    
+                    // Remove all but first item row
+                    const poItems = document.querySelectorAll('#po-items tr');
+                    for (let i = 1; i < poItems.length; i++) {
+                        poItems[i].remove();
+                    }
+                    
+                    // Reset first row
+                    const firstRow = poItems[0];
+                    firstRow.querySelectorAll('input')[0].value = '';
+                    firstRow.querySelectorAll('input')[1].value = '';
+                    firstRow.querySelectorAll('input')[2].value = '';
+                    firstRow.querySelectorAll('input')[3].value = '';
+                    firstRow.querySelector('select').selectedIndex = 0;
+                    
+                    // Hide preview
+                    document.getElementById('po-preview').style.display = 'none';
+                    
+                    // Recalculate total
+                    calculatePOTotal();
+                }
+            });
+            
+            // Initialize navigation buttons
+            updateNavigationButtons();
+        });
+    </script>
+</body>
+</html>
